@@ -1,0 +1,249 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HR 期末分析 — PIXEL ARCADE</title>
+<meta name="claude:search" content="人力資源管理期末報告的復古 8-bit 像素街機風格互動網站。以闖關方式呈現原訂經營目標、經營成果、Q1 至 Q12 決策歷程、理論與統計驗證、結論與反思，內含可跳躍的像素角色、HUD 與可編輯文字、可上傳圖片的編輯模式。也可稱為像素遊戲風 HR 報告。">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sky:#8fd3f4;--mint:#a8e6cf;--sun:#ffd93d;--peach:#ffab76;--pur:#d0b3f5;--ink:#2d2358;--w:#fff;--red:#ff6b81;
+--pf:"Press Start 2P","Courier New",monospace;--tf:"DotGothic16","Microsoft JhengHei","PingFang TC",sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.7 var(--tf);image-rendering:pixelated;min-height:100vh;
+background-image:linear-gradient(var(--sky) 0 70%,#bfeaff 70%)}
+.cloud{position:fixed;width:16px;height:16px;background:#fff;z-index:0;pointer-events:none;animation:drift linear infinite;
+box-shadow:16px 0 #fff,32px 0 #fff,48px 0 #fff,-16px 16px #fff,0 16px #fff,16px 16px #fff,32px 16px #fff,48px 16px #fff,64px 16px #fff,16px -16px #fff,32px -16px #fff}
+@keyframes drift{from{left:-120px}to{left:100%}}
+.wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+.px{background:var(--w);border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.hud{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--sun);padding:10px 14px;margin-bottom:14px;font-family:var(--pf);font-size:10px}
+.hud b{display:inline-flex;align-items:center;gap:6px}
+h1{font-family:var(--pf);font-size:clamp(15px,3.4vw,26px);line-height:1.6;margin:6px 0;text-shadow:3px 3px 0 var(--pur)}
+.title{background:var(--mint);padding:16px 18px;margin-bottom:14px}
+.title p{margin:4px 0;font-size:15px}
+.btn{font-family:var(--pf);font-size:10px;line-height:1.5;color:var(--ink);background:var(--peach);border:4px solid var(--ink);padding:9px 11px;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:none}
+.btn:hover{background:var(--sun);transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.btn.on{background:var(--pur)}
+.btn:focus-visible,[contenteditable]:focus-visible{outline:4px dashed var(--red);outline-offset:3px}
+.stage{background:var(--sky);margin-bottom:14px;padding:0;overflow:hidden}
+.strip{position:relative;height:84px;background:linear-gradient(#cdefff 0 60%,#9be36d 60% 72%,#c98b55 72%);border-bottom:4px solid var(--ink)}
+.hero{position:absolute;bottom:20px;width:40px;height:40px;transition:left .6s steps(10)}
+.hero.jump{animation:jump .45s steps(8)}
+@keyframes jump{50%{transform:translateY(-38px)}}
+.hero.walk svg{animation:bob .2s steps(2) infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+.nav>div{cursor:pointer;text-align:center;font-family:var(--pf);font-size:9px;line-height:1.7;border:0;border-right:4px solid var(--ink);background:var(--w);color:var(--ink);padding:10px 4px;cursor:pointer}
+.nav>div:last-child{border-right:0}
+.nav>div:hover{background:var(--sun)}
+.nav>div.act{background:var(--ink);color:var(--sun)}
+.nav small{display:block;font-family:var(--tf);font-size:13px}
+section.lv{display:none}
+section.lv.show{display:block;animation:wipe .5s steps(8)}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+h2{font-family:var(--pf);font-size:clamp(12px,2.4vw,17px);line-height:1.7;margin:0 0 12px;background:var(--pur);display:inline-block;padding:6px 12px;border:4px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{padding:16px;position:relative}
+#kpis{grid-template-columns:1fr}#kpis .slot{min-height:240px}#kpis .slot img{width:100%}
+.card h3{font-size:19px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.big{font-family:var(--pf);font-size:30px;line-height:1.3}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:4px dotted var(--ink);padding:8px 0;font-size:15px}
+.tag{font-family:var(--pf);font-size:9px;padding:4px 6px;border:3px solid var(--ink);background:var(--mint)}
+.tag.lo{background:var(--peach)}
+.c1{background:#ffe3ec}.c2{background:#fff5bf}.c3{background:#d9f6e8}
+.panel{padding:18px;background:#fffdf3}
+.bar{height:22px;border:4px solid var(--ink);background:#fff;margin:4px 0 10px;position:relative}
+.bar i{display:block;height:100%;width:0;transition:width 1s steps(12)}
+.bar span{position:absolute;right:6px;top:-2px;font-family:var(--pf);font-size:9px;line-height:14px}
+.up{color:#1f9d6a}.down{color:#d6455d}
+.arrow{font-family:var(--pf);font-size:20px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:10px;margin-bottom:14px}
+.qgrid .btn{text-align:center;padding:12px 2px}
+.qgrid .btn.done::after{content:" ★";color:#e5a900}
+[data-k]{min-height:1.7em;white-space:pre-wrap}
+body.editing [data-k]{outline:3px dashed var(--red);outline-offset:2px;background:#fffbe0;cursor:text}
+.slot{margin-top:12px;border:4px dashed var(--ink);background:repeating-conic-gradient(#fff 0 25%,#eefaff 0 50%) 0 0/16px 16px;min-height:96px;display:flex;align-items:center;justify-content:center;font-family:var(--pf);font-size:9px;text-align:center;line-height:1.8;padding:8px}
+.slot img{max-width:100%;display:block}
+body.editing .slot{cursor:pointer;border-color:var(--red)}
+.x{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:12px 0}
+.x div.px{padding:12px}
+.x b{font-family:var(--pf);font-size:12px;color:#7a4bd6;display:block;margin-bottom:6px}
+.y{background:var(--sun);text-align:center;padding:10px;font-family:var(--pf);font-size:12px;line-height:1.8;margin:6px 0}
+.sub{font-family:var(--pf);font-size:10px;margin:14px 0 6px}
+.hint{font-size:14px;background:var(--sun);border:3px solid var(--ink);padding:6px 10px;margin:0 0 14px;display:none}
+body.editing .hint{display:block}
+footer{text-align:center;font-family:var(--pf);font-size:9px;line-height:2;margin-top:24px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.wide{grid-column:1/-1}
+.rb{padding:12px;text-align:center}.rb .big{font-size:34px}.dl{font-family:var(--pf);font-size:9px;line-height:1.8;margin-top:4px}
+.dc{padding:12px}.dh{font-size:17px;font-weight:700;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.pill{display:inline-block;font-family:var(--tf);font-size:16px;padding:2px 12px;border:3px solid var(--ink);background:var(--mint)}.pill.n{background:#e6e6e6}
+.m{font-size:20px;margin-bottom:6px}.dc .bar{height:16px;margin:0}
+.lvs{display:flex;gap:10px;align-items:flex-end;height:112px;margin-bottom:8px}.lvs>div{flex:1;text-align:center;display:flex;flex-direction:column;justify-content:flex-end}
+.lb{border:3px solid var(--ink);width:100%}.lvs b{font-family:var(--pf);font-size:10px}.lvs small{font-size:12px}
+.brow{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:3px dotted var(--ink);padding:6px 0;flex-wrap:wrap}
+.chip{font-size:15px;padding:1px 10px;border:3px solid var(--ink);background:var(--sun)}.chip.off{background:#e6e6e6;color:#777}
+.deco{position:absolute;top:-14px;right:10px}
+@media(max-width:600px){.nav>div{font-size:7px}.nav small{font-size:11px}.big{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="cloud" style="top:90px;animation-duration:60s"></div>
+<div class="cloud" style="top:260px;animation-duration:90s;animation-delay:-30s"></div>
+<div class="cloud" style="top:480px;animation-duration:75s;animation-delay:-50s"></div>
+<div class="wrap">
+ <div class="hud px">
+  <b><span data-ic="heart"></span><span data-ic="heart"></span><span data-ic="heart"></span></b>
+  <b><span data-ic="coin"></span>COINS <span id="coins">0</span>/5</b>
+  <span style="display:flex;gap:8px;flex-wrap:wrap">
+   <button class="btn" id="mute">♪ SOUND ON</button>
+   <button class="btn" id="edit">✎ EDIT</button>
+   <button class="btn" id="reset">RESET</button>
+  </span>
+ </div>
+ <div class="title px">
+  <h1 data-k="h1">HR 期末分析<br>PIXEL ARCADE</h1>
+  <p data-k="subtitle">人資決策闖關紀錄 ‧ Q1 → Q12　（組別／成員：點擊編輯模式後修改）</p>
+ </div>
+ <div class="stage px">
+  <div class="strip" id="strip"><div class="hero" id="hero"></div></div>
+  <div class="nav" id="nav"></div>
+ </div>
+ <p class="hint">EDIT MODE：點擊虛線框內的文字即可修改；點擊圖片框可上傳圖片；內容會自動儲存在此瀏覽器。</p>
+
+ <!-- 區塊一 -->
+ <section class="lv" id="s0"><h2 data-k="h2_0">STAGE 1　原訂經營目標</h2>
+  <div class="grid">
+   <div class="card px c1"><span class="deco" data-ic="heart"></span><h3><span data-k="h3_0">（一）員工高士氣</span></h3>
+    <div class="row"><span>Q12 分數</span><span><span class="big">91</span> <span class="tag">最高</span></span></div>
+    <div class="row"><span>最佳分數</span><b style="font-family:var(--pf);font-size:13px">Q12 / 91</b></div></div>
+   <div class="card px c2"><span class="deco" data-ic="star"></span><h3><span data-k="h3_1">（二）良好的生產品質</span></h3>
+    <div class="row"><span>Q12 分數</span><span><span class="big">66</span> <span class="tag lo">最低</span></span></div>
+    <div class="row"><span>最佳分數</span><b style="font-family:var(--pf);font-size:13px">Q6 / 69</b></div></div>
+   <div class="card px c3"><span class="deco" data-ic="coin"></span><h3><span data-k="h3_2">（三）安全的工作環境</span></h3>
+    <div class="row"><span>Q12 分數</span><span><span class="big">269</span> <span class="tag">最高</span></span></div>
+    <div class="row"><span>最佳分數</span><b style="font-family:var(--pf);font-size:13px">Q6 / 195</b></div></div>
+  </div>
+ </section>
+
+ <!-- 區塊二 -->
+ <section class="lv" id="s1"><h2 data-k="h2_1">STAGE 2　經營成果</h2>
+  <p><button class="btn" id="replay">▶ PLAY 重播動畫</button></p>
+  <div class="grid" id="kpis"></div>
+ </section>
+
+ <!-- 區塊三 -->
+ <section class="lv" id="s2"><h2 data-k="h2_2">STAGE 3　決策歷程</h2>
+  <div class="tabs" id="t3"></div>
+  <div class="px panel"><div class="qgrid" id="qg"></div>
+   <div class="sub" id="qt" data-k=""></div><div id="qbody"></div></div>
+ </section>
+
+ <!-- 區塊四 -->
+ <section class="lv" id="s3"><h2 data-k="h2_3">STAGE 4　理論與統計驗證</h2>
+  <div class="tabs" id="t4"></div><div id="p4"></div>
+ </section>
+
+ <!-- 區塊五 -->
+ <section class="lv" id="s4"><h2 data-k="h2_4">STAGE 5　結論與反思</h2>
+  <div style="display:grid;gap:18px">
+   <div class="px card c2"><h3><span data-k="h5a">結論</span></h3><div data-k="s5a">在此撰寫結論：目標達成情形、最有效的決策。</div><div class="slot" data-img="s5ia">[ CLICK TO ADD IMAGE ]</div></div>
+   <div class="px card c1"><h3><span data-k="h5b">反思</span></h3><div data-k="s5b">在此撰寫反思：哪些決策可以更好、遇到的限制。</div><div class="slot" data-img="s5ib">[ CLICK TO ADD IMAGE ]</div></div>
+  </div>
+  <p style="text-align:center"><button class="btn" id="clear">★ GAME CLEAR ★</button></p>
+  <div id="clearmsg" class="y px" style="display:none">STAGE CLEAR！感謝閱讀 THANK YOU FOR PLAYING</div>
+ </section>
+ <footer>© HR PIXEL ARCADE ‧ ← → 切換關卡 ‧ SPACE 跳躍</footer>
+</div>
+<input type="file" accept="image/*" id="file" hidden>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const G=[["員工高士氣","heart","c1",["X1 = 員工參與計劃","X2 = 晉升人數","X3 = 福利方案（假期、健保…）"],"士氣 Morale"],
+["良好的生產品質","star","c2",["X1 = 品質訓練預算","X2 = 員工參與計劃","X3 = 新晉與晉升訓練預算"],"品質指數 Quality Index"],
+["安全的工作環境","coin","c3",["X1 = 安全訓練預算","X2 = 員工參與計劃","X3 = 新晉與晉升訓練預算"],"事故率 Accident Rate"]];
+const K=[["士氣 Morale","▲",52,91,"heart","#ff6b81"],["生產品質 Quality Index","▲",49,66,"star","#ffd93d"],["事故率 Accident Rate","▼",483,269,"coin","#6fd3a5"]];
+const NAV=[["1-1","目標"],["1-2","成果"],["1-3","決策"],["1-4","驗證"],["1-5","結論"]];
+/* pixel sprites */
+const SP={
+hero:["..rrrr..",".rrrrrr.",".ssssss.",".sksskss",".ssssss.","..bbbb..",".sbbbbs.",".sbbbbs.","..b..b..","..n..n.."],
+star:["...y...","...y...","yyyyyyy",".yyyyy.","..yyy..",".yy.yy.","yy...yy"],
+heart:[".rr.rr.","rrrrrrr","rrrrrrr","rrrrrrr",".rrrrr.","..rrr..","...r..."],
+coin:["..yyyy..",".yyooyy.","yyoyyoyy","yyoyyoyy","yyoyyoyy","yyoyyoyy",".yyooyy.","..yyyy.."]};
+const PAL={r:"#ff4d6d",s:"#ffd7b5",k:"#2d2358",b:"#4aa8ff",n:"#6b4423",y:"#ffd93d",o:"#e59a00"};
+function spr(n,z){const g=SP[n],w=g[0].length;let r="";g.forEach((l,y)=>[...l].forEach((c,x)=>{if(c!=".")r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${PAL[c]}"/>`}));
+return `<svg width="${w*z}" height="${g.length*z}" viewBox="0 0 ${w} ${g.length}" shape-rendering="crispEdges">${r}</svg>`}
+$$("[data-ic]").forEach(e=>e.innerHTML=spr(e.dataset.ic,3));
+$("#hero").innerHTML=spr("hero",5);
+/* storage */
+let S={};try{S=JSON.parse(localStorage.getItem("hrpx")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("hrpx",JSON.stringify(S))}catch(e){alert&&0}}
+/* sound */
+let snd=true,AC;
+function beep(f=660,d=.08){if(!snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type="square";o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+$("#mute").onclick=e=>{snd=!snd;e.target.textContent=snd?"♪ SOUND ON":"♪ SOUND OFF";beep()};
+document.addEventListener("click",e=>{if(e.target.closest(".btn,.nav>div"))beep(880,.05)});
+/* editable */
+function hydrate(root){root.querySelectorAll("[data-k]").forEach(e=>{if(S[e.dataset.k]!=null)e.innerHTML=S[e.dataset.k];e.contentEditable=document.body.classList.contains("editing")});
+root.querySelectorAll("[data-img]").forEach(e=>{const v=S["img:"+e.dataset.img];if(v)e.innerHTML=`<img src="${v}" alt="">`})}
+document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){S[k]=e.target.innerHTML;save();markDone()}});
+$("#edit").onclick=e=>{const on=document.body.classList.toggle("editing");e.target.classList.toggle("on",on);e.target.textContent=on?"✔ DONE":"✎ EDIT";$$("[data-k]").forEach(x=>x.contentEditable=on)};
+let slotKey=null;
+document.addEventListener("click",e=>{const s=e.target.closest(".slot");if(s&&document.body.classList.contains("editing")){slotKey=s.dataset.img||s.id==="qslot"&&("q"+g3+"_"+q3);$("#file").click()}});
+$("#file").onchange=e=>{const f=e.target.files[0];if(!f||!slotKey)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=Math.min(1,800/im.width),c=document.createElement("canvas");c.width=im.width*m;c.height=im.height*m;c.getContext("2d").drawImage(im,0,0,c.width,c.height);S["img:"+slotKey]=c.toDataURL("image/jpeg",.8);save();hydrate(document);qSlot()};im.src=r.result};r.readAsDataURL(f);e.target.value=""};
+let rs=0;$("#reset").onclick=e=>{if(!rs){rs=1;e.target.textContent="SURE? 再按一次";setTimeout(()=>{rs=0;e.target.textContent="RESET"},3000);return}
+S={};try{localStorage.removeItem("hrpx")}catch(x){}location.reload()};
+/* nav + hero */
+const nav=$("#nav");NAV.forEach((n,i)=>{const b=document.createElement("div");b.setAttribute("role","button");b.tabIndex=0;b.innerHTML=`<span data-k="nv${i}">${n[0]}</span><small data-k="nw${i}">${n[1]}</small>`;b.onclick=()=>go(i);nav.appendChild(b)});hydrate(nav);
+let cur=-1,seen=new Set();
+function go(i){i=Math.max(0,Math.min(4,i));const h=$("#hero");h.style.left=`calc(${(i+.5)*20}% - 20px)`;h.classList.add("walk");setTimeout(()=>{h.classList.remove("walk");jump()},600);
+cur=i;$$("section.lv").forEach((s,j)=>s.classList.toggle("show",j===i));$$("#nav>div").forEach((b,j)=>b.classList.toggle("act",j===i));
+if(!seen.has(i)){seen.add(i);$("#coins").textContent=seen.size;setTimeout(()=>beep(1100,.15),500)}
+if(i===1)anim();try{history.replaceState(null,"","#s"+(i+1))}catch(e){}}
+function jump(){const h=$("#hero");h.classList.remove("jump");void h.offsetWidth;h.classList.add("jump");beep(520,.1)}
+document.addEventListener("keydown",e=>{if(e.target.isContentEditable||/INPUT|TEXTAREA/.test(e.target.tagName))return;
+if(e.key==="ArrowRight")go(cur+1);else if(e.key==="ArrowLeft")go(cur-1);else if(e.code==="Space"||e.key==="ArrowUp"){e.preventDefault();jump()}});
+/* stage 2 */
+$("#kpis").innerHTML=K.map((k,i)=>{const d=((k[3]-k[2])/k[2]*100).toFixed(1),up=k[1]==="▲",mx=Math.max(k[2],k[3]);
+return `<div class="px card c${i+1}"><span class="deco" data-ic="${k[4]}"></span><h3><span data-k="kpi${i}n">${k[0]}</span> <span class="arrow ${up?"up":"down"}">${k[1]}</span></h3>
+<div class="sub">Q1</div><div class="bar"><i data-w="${k[2]/mx*100}" style="background:#9aa5b1"></i><span>${k[2]}</span></div>
+<div class="sub">Q12</div><div class="bar"><i data-w="${k[3]/mx*100}" style="background:${k[5]}"></i><span>${k[3]}</span></div>
+<div class="row"><span>變化</span><b class="big ${up?"up":"down"}" style="font-size:20px">${d>0?"+":""}${d}%</b></div><div class="sub" data-k="kpi${i}s">成果說明</div><div data-k="kpi${i}t">在此撰寫此項成果的說明與分析。</div><div class="slot" data-img="kpi${i}">[ CLICK TO ADD IMAGE ]</div></div>`}).join("");
+$$("#kpis [data-ic]").forEach(e=>e.innerHTML=spr(e.dataset.ic,3));
+function anim(){$$("#kpis .bar i").forEach(b=>b.style.width="0");setTimeout(()=>$$("#kpis .bar i").forEach(b=>b.style.width=b.dataset.w+"%"),60)}
+$("#replay").onclick=anim;
+/* stage 3 */
+const DQ=[[{"r":52,"rl":"士氣 Morale","items":[{"t":"onoff","l":"員工參與計劃","v":"未實施","on":false},{"t":"promo","l":"晉升人數","lv":[0,3,1,0,0],"v":"共 4 人"},{"t":"benefit","l":"福利方案","rows":[["額外假期","+1 天",true],["退休","未選",false],["健保方案","Tier 2 低保障",true],["額外健康","未選",false],["身心健康","未選",false],["其他福利","壽險與法律",true]]}]},{"r":65,"rl":"士氣 Morale","items":[{"t":"onoff","l":"員工參與計劃","v":"未實施","on":false},{"t":"promo","l":"晉升人數","lv":[0,0,5,0,0],"v":"共 5 人"},{"t":"benefit","l":"福利方案","rows":[["額外假期","+2 天",true],["退休","員工自費",true],["健保方案","Tier 2 低保障",true],["額外健康","未選",false],["身心健康","未選",false],["其他福利","壽險與法律、學費補助",true]]}]},{"r":63,"rl":"士氣 Morale","items":[{"t":"onoff","l":"員工參與計劃","v":"有實施","on":true},{"t":"promo","l":"晉升人數","lv":[0,3,0,0,0],"v":"共 3 人"},{"t":"benefit","l":"福利方案","rows":[["額外假期","+2 天",true],["退休","員工自費",true],["健保方案","Tier 2 低保障",true],["額外健康","未選",false],["身心健康","未選",false],["其他福利","壽險與法律、學費補助",true]]}]},{"r":72,"rl":"士氣 Morale","items":[{"t":"onoff","l":"員工參與計劃","v":"有實施","on":true},{"t":"promo","l":"晉升人數","lv":[0,20,0,0,0],"v":"共 20 人"},{"t":"benefit","l":"福利方案","rows":[["額外假期","+2 天",true],["退休","員工自費",true],["健保方案","Tier 2 低保障",true],["額外健康","未選",false],["身心健康","未選",false],["其他福利","壽險與法律、學費補助",true]]}]},{"r":75,"rl":"士氣 Morale","items":[{"t":"onoff","l":"員工參與計劃","v":"有實施","on":true},{"t":"promo","l":"晉升人數","lv":[0,0,0,2,2],"v":"共 4 人"},{"t":"benefit","l":"福利方案","rows":[["額外假期","+2 天",true],["退休","雇主提撥・低",true],["健保方案","Tier 2 低保障",true],["額外健康","未選",false],["身心健康","未選",false],["其他福利","壽險與法律、學費補助",true]]}]},{"r":85,"rl":"士氣 Morale","items":[{"t":"onoff","l":"員工參與計劃","v":"有實施","on":true},{"t":"promo","l":"晉升人數","lv":[0,0,3,3,2],"v":"共 8 人"},{"t":"benefit","l":"福利方案","rows":[["額外假期","+2 天",true],["退休","雇主提撥・低",true],["健保方案","Tier 3 中保障",true],["額外健康","未選",false],["身心健康","未選",false],["其他福利","壽險與法律、學費補助",true]]}]},{"r":76,"rl":"士氣 Morale","items":[{"t":"onoff","l":"員工參與計劃","v":"有實施","on":true},{"t":"promo","l":"晉升人數","lv":[0,0,0,0,0],"v":"共 0 人"},{"t":"benefit","l":"福利方案","rows":[["額外假期","+2 天",true],["退休","雇主提撥・低",true],["健保方案","Tier 3 中保障",true],["額外健康","未選",false],["身心健康","未選",false],["其他福利","壽險與法律、學費補助",true]]}]},{"r":70,"rl":"士氣 Morale","items":[{"t":"onoff","l":"員工參與計劃","v":"未實施","on":false},{"t":"promo","l":"晉升人數","lv":[0,0,0,0,0],"v":"共 0 人"},{"t":"benefit","l":"福利方案","rows":[["額外假期","+2 天",true],["退休","雇主提撥・低",true],["健保方案","Tier 3 中保障",true],["額外健康","未選",false],["身心健康","未選",false],["其他福利","壽險與法律、學費補助",true]]}]},{"r":80,"rl":"士氣 Morale","items":[{"t":"onoff","l":"員工參與計劃","v":"有實施","on":true},{"t":"promo","l":"晉升人數","lv":[0,0,0,0,0],"v":"共 0 人"},{"t":"benefit","l":"福利方案","rows":[["額外假期","+2 天",true],["退休","雇主提撥・低",true],["健保方案","Tier 3 中保障",true],["額外健康","未選",false],["身心健康","未選",false],["其他福利","壽險與法律、學費補助",true]]}]},{"r":78,"rl":"士氣 Morale","items":[{"t":"onoff","l":"員工參與計劃","v":"有實施","on":true},{"t":"promo","l":"晉升人數","lv":[0,2,1,1,1],"v":"共 5 人"},{"t":"benefit","l":"福利方案","rows":[["額外假期","+3 天",true],["退休","雇主提撥・低",true],["健保方案","Tier 3 中保障",true],["額外健康","未選",false],["身心健康","未選",false],["其他福利","壽險與法律、學費補助",true]]}]},{"r":85,"rl":"士氣 Morale","items":[{"t":"onoff","l":"員工參與計劃","v":"有實施","on":true},{"t":"promo","l":"晉升人數","lv":[0,0,0,0,0],"v":"共 0 人"},{"t":"benefit","l":"福利方案","rows":[["額外假期","+3 天",true],["退休","雇主提撥・低",true],["健保方案","Tier 3 中保障",true],["額外健康","未選",false],["身心健康","未選",false],["其他福利","壽險與法律、學費補助",true]]}]},{"r":91,"rl":"士氣 Morale","items":[{"t":"onoff","l":"員工參與計劃","v":"有實施","on":true},{"t":"promo","l":"晉升人數","lv":[0,5,6,3,1],"v":"共 15 人"},{"t":"benefit","l":"福利方案","rows":[["額外假期","+3 天",true],["退休","雇主提撥・低",true],["健保方案","Tier 3 中保障",true],["額外健康","未選",false],["身心健康","未選",false],["其他福利","壽險與法律、學費補助",true]]}]}],[{"r":49,"rl":"品質指數 Quality Index","items":[{"t":"money","l":"品質訓練預算","n":29000},{"t":"onoff","l":"員工參與計劃","v":"未實施","on":false},{"t":"money","l":"新晉與晉升訓練預算","n":6800}]},{"r":51,"rl":"品質指數 Quality Index","items":[{"t":"money","l":"品質訓練預算","n":40000},{"t":"onoff","l":"員工參與計劃","v":"未實施","on":false},{"t":"money","l":"新晉與晉升訓練預算","n":23000}]},{"r":55,"rl":"品質指數 Quality Index","items":[{"t":"money","l":"品質訓練預算","n":50000},{"t":"onoff","l":"員工參與計劃","v":"有實施","on":true},{"t":"money","l":"新晉與晉升訓練預算","n":6500}]},{"r":64,"rl":"品質指數 Quality Index","items":[{"t":"money","l":"品質訓練預算","n":50000},{"t":"onoff","l":"員工參與計劃","v":"有實施","on":true},{"t":"money","l":"新晉與晉升訓練預算","n":40000}]},{"r":65,"rl":"品質指數 Quality Index","items":[{"t":"money","l":"品質訓練預算","n":50000},{"t":"onoff","l":"員工參與計劃","v":"有實施","on":true},{"t":"money","l":"新晉與晉升訓練預算","n":25000}]},{"r":69,"rl":"品質指數 Quality Index","items":[{"t":"money","l":"品質訓練預算","n":50000},{"t":"onoff","l":"員工參與計劃","v":"有實施","on":true},{"t":"money","l":"新晉與晉升訓練預算","n":30000}]},{"r":68,"rl":"品質指數 Quality Index","items":[{"t":"money","l":"品質訓練預算","n":50000},{"t":"onoff","l":"員工參與計劃","v":"有實施","on":true},{"t":"money","l":"新晉與晉升訓練預算","n":2000}]},{"r":60,"rl":"品質指數 Quality Index","items":[{"t":"money","l":"品質訓練預算","n":50000},{"t":"onoff","l":"員工參與計劃","v":"未實施","on":false},{"t":"money","l":"新晉與晉升訓練預算","n":2000}]},{"r":61,"rl":"品質指數 Quality Index","items":[{"t":"money","l":"品質訓練預算","n":55000},{"t":"onoff","l":"員工參與計劃","v":"有實施","on":true},{"t":"money","l":"新晉與晉升訓練預算","n":15000}]},{"r":60,"rl":"品質指數 Quality Index","items":[{"t":"money","l":"品質訓練預算","n":55000},{"t":"onoff","l":"員工參與計劃","v":"有實施","on":true},{"t":"money","l":"新晉與晉升訓練預算","n":16000}]},{"r":62,"rl":"品質指數 Quality Index","items":[{"t":"money","l":"品質訓練預算","n":55000},{"t":"onoff","l":"員工參與計劃","v":"有實施","on":true},{"t":"money","l":"新晉與晉升訓練預算","n":11000}]},{"r":66,"rl":"品質指數 Quality Index","items":[{"t":"money","l":"品質訓練預算","n":55852},{"t":"onoff","l":"員工參與計劃","v":"有實施","on":true},{"t":"money","l":"新晉與晉升訓練預算","n":42000}]}],[{"r":483,"rl":"事故率 Accident Rate","items":[{"t":"money","l":"安全訓練預算","n":20000},{"t":"onoff","l":"員工參與計劃","v":"未實施","on":false},{"t":"money","l":"新晉與晉升訓練預算","n":6800}]},{"r":422,"rl":"事故率 Accident Rate","items":[{"t":"money","l":"安全訓練預算","n":50000},{"t":"onoff","l":"員工參與計劃","v":"未實施","on":false},{"t":"money","l":"新晉與晉升訓練預算","n":23000}]},{"r":361,"rl":"事故率 Accident Rate","items":[{"t":"money","l":"安全訓練預算","n":50000},{"t":"onoff","l":"員工參與計劃","v":"有實施","on":true},{"t":"money","l":"新晉與晉升訓練預算","n":6500}]},{"r":256,"rl":"事故率 Accident Rate","items":[{"t":"money","l":"安全訓練預算","n":50000},{"t":"onoff","l":"員工參與計劃","v":"有實施","on":true},{"t":"money","l":"新晉與晉升訓練預算","n":40000}]},{"r":219,"rl":"事故率 Accident Rate","items":[{"t":"money","l":"安全訓練預算","n":50000},{"t":"onoff","l":"員工參與計劃","v":"有實施","on":true},{"t":"money","l":"新晉與晉升訓練預算","n":25000}]},{"r":195,"rl":"事故率 Accident Rate","items":[{"t":"money","l":"安全訓練預算","n":50000},{"t":"onoff","l":"員工參與計劃","v":"有實施","on":true},{"t":"money","l":"新晉與晉升訓練預算","n":30000}]},{"r":209,"rl":"事故率 Accident Rate","items":[{"t":"money","l":"安全訓練預算","n":50000},{"t":"onoff","l":"員工參與計劃","v":"有實施","on":true},{"t":"money","l":"新晉與晉升訓練預算","n":2000}]},{"r":316,"rl":"事故率 Accident Rate","items":[{"t":"money","l":"安全訓練預算","n":50000},{"t":"onoff","l":"員工參與計劃","v":"未實施","on":false},{"t":"money","l":"新晉與晉升訓練預算","n":2000}]},{"r":296,"rl":"事故率 Accident Rate","items":[{"t":"money","l":"安全訓練預算","n":55000},{"t":"onoff","l":"員工參與計劃","v":"有實施","on":true},{"t":"money","l":"新晉與晉升訓練預算","n":15000}]},{"r":317,"rl":"事故率 Accident Rate","items":[{"t":"money","l":"安全訓練預算","n":55000},{"t":"onoff","l":"員工參與計劃","v":"有實施","on":true},{"t":"money","l":"新晉與晉升訓練預算","n":16000}]},{"r":320,"rl":"事故率 Accident Rate","items":[{"t":"money","l":"安全訓練預算","n":55000},{"t":"onoff","l":"員工參與計劃","v":"有實施","on":true},{"t":"money","l":"新晉與晉升訓練預算","n":11000}]},{"r":269,"rl":"事故率 Accident Rate","items":[{"t":"money","l":"安全訓練預算","n":55852},{"t":"onoff","l":"員工參與計劃","v":"有實施","on":true},{"t":"money","l":"新晉與晉升訓練預算","n":42000}]}]];
+let g3=0,q3=1;
+$("#t3").innerHTML=G.map((g,i)=>`<div class="btn" role="button" tabindex="0" data-g="${i}"><span data-k="tb3_${i}">${g[0]}</span></div>`).join("");hydrate($("#t3"));
+$("#t3").onclick=e=>{const b=e.target.closest("[data-g]");if(b){g3=+b.dataset.g;q3=1;r3()}};
+$("#qg").onclick=e=>{const b=e.target.closest("[data-q]");if(b){q3=+b.dataset.q;r3()}};
+function qSlot(){}
+function markDone(){$$("#qg .btn").forEach(b=>b.classList.toggle("done",S[`note${g3}_${b.dataset.q}`]!=null))}
+const CL=["#ff6b81","#ffd93d","#6fd3a5"],IC=["♥","★","●"];
+function card(g,q){const d=DQ[g][q-1],k=`d${g}_${q}_`;let dl="";
+if(q>1){const df=d.r-DQ[g][q-2].r,good=g==2?df<0:df>0;dl=df?`<span class="${good?"up":"down"}">${df>0?"▲":"▼"} ${Math.abs(df)} vs Q${q-1}</span>`:"＝ 與上期持平"}else dl="第一期";
+let h=`<div class="dgrid"><div class="px rb" style="background:${CL[g]}"><div class="sub" data-k="${k}rl">${d.rl}</div><div class="big">${d.r}</div><div class="dl">${dl}</div></div>`;
+d.items.forEach((it,i)=>{const kk=k+i;let b="";
+if(it.t=="onoff")b=`<span class="pill ${it.on?"y":"n"}" data-k="${kk}v">${it.v}</span>`;
+else if(it.t=="money")b=`<div class="big m" data-k="${kk}v">$${it.n.toLocaleString("en-US")}</div><div class="bar"><i style="width:${Math.min(100,it.n/600)}%;background:${CL[g]}"></i></div>`;
+else if(it.t=="promo")b=`<div class="lvs">${it.lv.map((n,j)=>`<div><div class="lb" style="height:${Math.min(n,20)*5+2}px;background:${n?"#a98be0":"#ddd"}"></div><b>${n}</b><small>L${j+1}</small></div>`).join("")}</div><div class="pill y" data-k="${kk}v">${it.v}</div>`;
+else b=it.rows.map((r,j)=>`<div class="brow"><span data-k="${kk}r${j}l">${r[0]}</span><span class="chip ${r[2]?"on":"off"}" data-k="${kk}r${j}v">${r[1]}</span></div>`).join("");
+h+=`<div class="px dc ${it.t=="benefit"?"wide ":""}c${i%3+1}"><div class="dh"><span>${IC[i%3]}</span><span data-k="${kk}l">${it.l}</span></div>${b}</div>`});
+return h+`<div class="px dc wide"><div class="dh"><span>✎</span><span data-k="${k}nl">本期決策想法</span></div><div data-k="note${g}_${q}">點擊 EDIT 後，補充本期的決策理由與觀察。</div></div></div>`}
+function r3(){$$("#t3 .btn").forEach((b,i)=>b.classList.toggle("on",i===g3));
+$("#qg").innerHTML=Array.from({length:12},(_,i)=>`<button class="btn ${i+1===q3?"on":""}" data-q="${i+1}">Q${i+1}</button>`).join("");
+const qt=$("#qt");qt.dataset.k=`qt${g3}_${q3}`;qt.innerHTML=S[qt.dataset.k]!=null?S[qt.dataset.k]:`${G[g3][0]} ‧ Q${q3} 決策`;qt.contentEditable=document.body.classList.contains("editing");
+$("#qbody").innerHTML=card(g3,q3);hydrate($("#qbody"));markDone()}
+/* stage 4 */
+let g4=0;
+$("#t4").innerHTML=G.map((g,i)=>`<div class="btn" role="button" tabindex="0" data-g="${i}"><span data-k="tb4_${i}">${g[0]}</span></div>`).join("");hydrate($("#t4"));
+$("#t4").onclick=e=>{const b=e.target.closest("[data-g]");if(b){g4=+b.dataset.g;r4()}};
+function r4(){const g=G[g4];$$("#t4 .btn").forEach((b,i)=>b.classList.toggle("on",i===g4));
+$("#p4").innerHTML=`<div class="px panel"><div class="y px" data-k="y${g4}">Y ＝ ${g[0]}（${g[4]}）</div>
+<div class="x">${g[3].map((t,i)=>`<div class="px ${["c1","c2","c3"][i]}"><b data-k="xb${g4}_${i}">${t.split(" = ")[0]}</b><div data-k="xn${g4}_${i}">${t.split(" = ")[1]}</div><div data-k="x${g4}_${i}" style="font-size:14px;margin-top:6px">相關理論：點擊編輯模式填寫</div></div>`).join("")}</div>
+<div class="sub" data-k="sh${g4}">統計驗證結果（R²、p-value、迴歸係數…）</div><div data-k="stat${g4}">在此填寫統計結果與解讀。</div>
+<div class="slot" data-img="st${g4}">[ CLICK TO ADD IMAGE ]</div></div>`;hydrate($("#p4"))}
+hydrate(document);r3();r4();
+$("#clear").onclick=()=>{$("#clearmsg").style.display="block";[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.15),i*150));jump()};
+go(+((location.hash||"#s1").slice(2))-1||0);
+</script></body></html>
